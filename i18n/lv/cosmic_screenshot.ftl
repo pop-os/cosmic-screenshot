@@ -1,3 +1,3 @@
-cosmic-screenshot = COSMIC ekrānuzņēmums
-screenshot-saved-to-clipboard = Ekrānuzņēmums saglabāts starpliktuvē
-screenshot-saved-to = Ekrānuzņēmums saglabāts:
+cosmic-screenshot = COSMIC ekrānattēls
+screenshot-saved-to-clipboard = Ekrānattēls saglabāts starpliktuvē
+screenshot-saved-to = Ekrānattēls saglabāts:
