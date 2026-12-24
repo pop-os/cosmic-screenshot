@@ -95,9 +95,15 @@ async fn main() {
                 .to_file_path()
                 .unwrap_or_else(|_| panic!("unsupported response URI '{uri}'"));
             if let Some(picture_dir) = picture_dir {
-                let date = jiff::Zoned::now();
-                let filename = format!("Screenshot_{}.png", date.strftime("%Y-%m-%d_%H-%M-%S"));
-                let path = picture_dir.join(filename);
+                let date = jiff::Zoned::now().strftime("%Y-%m-%d_%H-%M-%S").to_string();
+                let mut path = picture_dir.join(format!("Screenshot_{date}.png"));
+                let mut n = 0;
+                while fs::File::create_new(&path)
+                    .is_err_and(|err| err.kind() == std::io::ErrorKind::AlreadyExists)
+                {
+                    n += 1;
+                    path = picture_dir.join(format!("Screenshot_{date}_{n}.png"));
+                }
                 if fs::metadata(&picture_dir)
                     .expect("Failed to get medatata on filesystem for screenshot destination")
                     .dev()
